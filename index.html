@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kevin Spencer — Christmas 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-noise"></div>
+
+    <header class="hero">
+        <div class="hero-label">CHRISTMAS PROJECT 2026</div>
+
+        <h1>Kevin Spencer</h1>
+
+        <p class="hero-subtitle">
+            Новогодний календарь для Арины
+        </p>
+
+        <div class="hero-character">
+            <svg viewBox="0 0 240 300" class="kevin-main-svg"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <ellipse cx="120" cy="280" rx="65" ry="10" fill="#00000020"/>
+
+                <path d="M48 280 Q50 205 75 190 L165 190 Q190 205 192 280Z"
+                      fill="#ed8731" stroke="#242424" stroke-width="4"/>
+
+                <path d="M105 190 L120 218 L135 190"
+                      fill="#f5d9c5" stroke="#242424" stroke-width="3"/>
+
+                <rect x="139" y="225" width="28" height="37" rx="3"
+                      fill="#242424"/>
+
+                <ellipse cx="120" cy="105" rx="76" ry="87"
+                         fill="#f4d8c5" stroke="#242424" stroke-width="4"/>
+
+                <path d="M44 94 Q43 16 120 18 Q197 16 196 94
+                         L184 72 Q120 52 56 72Z"
+                      fill="#101010" stroke="#242424" stroke-width="4"/>
+
+                <ellipse cx="91" cy="108" rx="12" ry="15"
+                         fill="white" stroke="#222" stroke-width="3"/>
+
+                <ellipse cx="149" cy="108" rx="12" ry="15"
+                         fill="white" stroke="#222" stroke-width="3"/>
+
+                <circle cx="94" cy="110" r="5" fill="#111"/>
+                <circle cx="146" cy="110" r="5" fill="#111"/>
+
+                <path d="M119 112 L108 139 L119 143"
+                      fill="none" stroke="#242424"
+                      stroke-width="3" stroke-linecap="round"/>
+
+                <path d="M91 163 Q120 168 149 163"
+                      fill="none" stroke="#242424"
+                      stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="hero-message">
+            19 дней. 19 маленьких сюрпризов.
+            Один большой Новый год.
+        </div>
+
+        <div class="date-range">
+            12 DECEMBER — 30 DECEMBER
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="progress-section">
+            <div class="progress-heading">
+                <span>ТВОЙ ПРОГРЕСС</span>
+                <span id="opened-count">0 / 19</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </section>
+
+
+        <section class="calendar-section">
+
+            <div class="section-heading">
+                <h2>ТВОИ ПОДАРКИ</h2>
+                <p>Каждый день скрывает что-то новое</p>
+            </div>
+
+            <div class="calendar-grid" id="calendar-grid"></div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Kevin Spencer Christmas Calendar 2026</p>
+        <span>Made specially for Arina</span>
+    </footer>
+
+
+    <!-- ОКНО ПОДАРКА -->
+
+    <div class="modal" id="modal">
+
+        <div class="modal-box">
+
+            <button class="modal-close" id="modal-close">
+                ×
+            </button>
+
+            <div class="modal-icon" id="modal-icon"></div>
+
+            <div class="modal-date" id="modal-date"></div>
+
+            <h2 id="modal-title"></h2>
+
+            <p id="modal-description"></p>
+
+            <div id="modal-content"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+<div class="page-garland left">
+    🎄 ✨ ❄ 🎀 ✨ ❄ 🎄 ✨ ❄ 🎀
+</div>
+
+<div class="page-garland right">
+    🎄 ✨ ❄ 🎀 ✨ ❄ 🎄 ✨ ❄ 🎀
+</div>
+
+</body>
+</html>

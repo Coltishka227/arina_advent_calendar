@@ -1,0 +1,3791 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --orange: #ed8731;
+    --orange-light: #ffb66d;
+    --dark: #211d1b;
+    --cream: #f4e8d8;
+    --brown: #70523f;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #211d1b;
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background-noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    z-index: -1;
+    background-image: radial-gradient(#fff 0.7px, transparent 0.7px);
+    background-size: 5px 5px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+    background:
+        radial-gradient(ellipse at top, #70472f 0%, transparent 65%),
+        #211d1b;
+}
+
+.hero-label {
+    display: inline-block;
+    border: 1px solid #ed8731;
+    color: #ffb66d;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 900;
+}
+
+.hero h1 {
+    margin-top: 20px;
+    font-size: clamp(38px, 7vw, 68px);
+    font-weight: 900;
+    color: #ffad5c;
+    letter-spacing: -2px;
+}
+
+.hero-subtitle {
+    color: #d7c5b5;
+    font-size: 18px;
+}
+
+.hero-character {
+    margin: 20px auto;
+    width: 220px;
+    animation: characterFloat 3s ease-in-out infinite;
+}
+
+.kevin-main-svg {
+    width: 100%;
+    filter: drop-shadow(0 12px 20px #00000055);
+}
+
+.hero-message {
+    margin: 15px auto;
+    max-width: 400px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #e6d3c0;
+}
+
+.date-range {
+    color: #ffb66d;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 900;
+    margin-top: 22px;
+}
+
+/* PROGRESS */
+
+.progress-section {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 900;
+    color: #e9b17f;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #44352c;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ed8731, #ffcb83);
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+
+/* CALENDAR */
+
+.calendar-section {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: #ffad5c;
+    letter-spacing: 2px;
+}
+
+.section-heading p {
+    color: #d7b99e;
+    margin-top: 8px;
+}
+
+/* Сетка */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* Праздничные окошки */
+
+.calendar-card {
+    min-height: 185px;
+    padding: 22px;
+    background:
+        radial-gradient(circle at top right, #79503655, transparent 55%),
+        linear-gradient(145deg, #49382e, #29211e);
+    border: 2px solid #8b603e;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 20px #00000025,
+        0 7px 15px #00000030;
+}
+
+/* Золотистое свечение */
+
+.calendar-card::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #d49a5d55;
+    border-radius: 11px;
+    pointer-events: none;
+}
+
+/* Маленькая праздничная звезда */
+
+.calendar-card::after {
+    content: "✦";
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    color: #ffcb83;
+    font-size: 19px;
+    opacity: 0.8;
+}
+
+/* Наведение */
+
+.calendar-card:hover {
+    transform: translateY(-7px) rotate(-0.5deg);
+    border-color: #ffbd75;
+    box-shadow:
+        0 12px 30px #00000055,
+        0 0 18px #ed873155;
+}
+
+/* Номер */
+
+.card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(145deg, #ffbd75, #d77b35);
+    color: #302019;
+    border-radius: 12px;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: 0 4px 10px #00000040;
+}
+
+/* Иконка */
+
+.card-icon {
+    font-size: 32px;
+    margin: 12px 0;
+    filter: drop-shadow(0 3px 4px #00000055);
+}
+
+/* Название */
+
+.card-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #f5e1ca;
+    line-height: 1.4;
+}
+
+/* Статус */
+
+.card-status {
+    margin-top: 9px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #ffb66d;
+    text-transform: uppercase;
+}
+
+/* Открытые дни */
+
+.calendar-card.card-opened {
+    border-color: #a4bd79;
+    background:
+        radial-gradient(circle at top right, #8ba76a33, transparent 55%),
+        linear-gradient(145deg, #3e4932, #292b22);
+}
+
+.calendar-card.card-opened .card-number {
+    background: linear-gradient(145deg, #d1e4a6, #8da963);
+    color: #28301e;
+}
+
+.calendar-card.card-opened .card-status {
+    color: #c9e59b;
+}
+
+/* Заблокированные дни */
+
+.calendar-card.card-locked {
+    filter: grayscale(0.7);
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.calendar-card.card-locked:hover {
+    transform: none;
+    box-shadow: 0 7px 15px #00000030;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #c5ad98;
+    font-size: 13px;
+}
+
+footer span {
+    display: block;
+    margin-top: 7px;
+    color: #ed8731;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 650px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .calendar-card {
+        min-height: 165px;
+        padding: 17px;
+    }
+
+    .card-number {
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+    }
+
+    .card-icon {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 380px) {
+    .calendar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000000bb;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+    background: #f4e8d8;
+    color: #30251e;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px 25px;
+    border-radius: 22px;
+    text-align: center;
+    animation: modalAppear 0.3s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 32px;
+    cursor: pointer;
+    color: #49382e;
+}
+
+.modal-icon {
+    font-size: 38px;
+}
+
+.modal-date {
+    color: #a66a35;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin: 10px 0;
+}
+
+.modal-box h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.modal-box p {
+    line-height: 1.6;
+}
+
+/* ANIMATIONS */
+
+@keyframes characterFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .calendar-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .calendar-card {
+        min-height: 145px;
+        padding: 15px;
+    }
+
+    .card-number {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+}
+
+@media (max-width: 380px) {
+    .calendar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* KEVIN INSIDE WINDOWS */
+
+.kevin-svg {
+    display: block;
+    width: 125px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 10px;
+}
+
+
+/* =====================================
+   DAY 13 — ПОДАРОК ОТ КЕВИНА
+===================================== */
+
+.kevin-gift {
+    max-width: 460px;
+    margin: 20px auto;
+    padding: 10px;
+    text-align: center;
+    animation: giftAppear 0.5s ease;
+}
+
+.kevin-gift-character {
+    font-size: 22px;
+    font-weight: 900;
+    color: #8b572f;
+    margin-bottom: 12px;
+}
+
+.kevin-gift > p {
+    margin: 12px 0;
+    color: #55402f;
+}
+
+/* Подарочная коробка */
+
+.kevin-present {
+    width: 145px;
+    height: 125px;
+    margin: 30px auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+    filter: drop-shadow(0 10px 8px #00000030);
+    animation: presentFloat 2s ease-in-out infinite;
+}
+
+/* Кнопка открытия */
+
+#kevin-open-present {
+    display: block;
+    margin: 20px auto;
+    padding: 15px 30px;
+    border: 2px solid #9b5c2e;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffbd75, #e58a3c);
+    color: #392417;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #9b5c2e;
+    transition: 0.2s;
+}
+
+#kevin-open-present:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #9b5c2e;
+    filter: brightness(1.08);
+}
+
+#kevin-open-present:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #9b5c2e;
+}
+
+/* Сертификат */
+
+.kevin-ticket {
+    position: relative;
+    padding: 28px 22px;
+    margin: 25px auto 10px;
+    background:
+        radial-gradient(circle at top right, #e9c98b88, transparent 45%),
+        linear-gradient(145deg, #fff4d9, #ead3a6);
+    border: 3px double #a8753e;
+    border-radius: 8px;
+    color: #49351f;
+    box-shadow: 0 10px 25px #00000025;
+    animation: certificateAppear 0.6s ease;
+}
+
+.kevin-ticket::before,
+.kevin-ticket::after {
+    content: "✦";
+    position: absolute;
+    color: #b57a3d;
+    font-size: 23px;
+}
+
+.kevin-ticket::before {
+    top: 10px;
+    left: 13px;
+}
+
+.kevin-ticket::after {
+    bottom: 10px;
+    right: 13px;
+}
+
+.ticket-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #9b6738;
+}
+
+.ticket-icon {
+    font-size: 48px;
+    margin: 17px 0;
+}
+
+.kevin-ticket h2 {
+    margin: 12px 0;
+    color: #704323;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.kevin-ticket p {
+    color: #60452d;
+    line-height: 1.7;
+}
+
+.kevin-gift [hidden] {
+    display: none !important;
+}
+
+/* Анимации */
+
+@keyframes presentFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(2deg);
+    }
+}
+
+@keyframes giftAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes certificateAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85) rotate(-2deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+
+/* =====================================
+   DAY 14 — КОМНАТА КЕВИНА
+===================================== */
+
+.kevin-search-game {
+    max-width: 500px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.kevin-search-game > p {
+    color: #5b4635;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.kevin-search-counter {
+    display: inline-block;
+    padding: 10px 22px;
+    margin: 15px auto;
+    background: #49382e;
+    color: #ffbd75;
+    border: 2px solid #a8753e;
+    border-radius: 30px;
+    font-weight: 900;
+    box-shadow: 0 4px 10px #00000020;
+}
+
+/* Комната */
+
+.kevin-search-room {
+    position: relative;
+    height: 290px;
+    margin: 15px 0;
+    overflow: hidden;
+    border: 5px solid #70503a;
+    border-radius: 14px;
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 0 75%,
+            #79563d 75% 100%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #d6b994 0,
+            #d6b994 75px,
+            #c8a982 76px,
+            #c8a982 78px
+        );
+    box-shadow:
+        inset 0 0 35px #5b392b55,
+        0 8px 18px #00000025;
+}
+
+/* Новогодняя гирлянда */
+
+.kevin-search-room::before {
+    content: "✦  ●  ✦  ●  ✦  ●  ✦  ●  ✦";
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 100%;
+    padding: 5px 0;
+    color: #f3c46c;
+    font-size: 17px;
+    letter-spacing: 7px;
+    background: #49382e;
+    border-bottom: 2px solid #a8753e;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Предметы */
+
+.kevin-hidden-item {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    font-size: 32px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: #fff4dc;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px #00000030;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.kevin-hidden-item:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    background: #ffcf8d;
+    border-color: #a8753e;
+}
+
+.kevin-hidden-item.found {
+    opacity: 0.35;
+    cursor: default;
+    filter: grayscale(1);
+    transform: translate(-50%, -50%) scale(0.85);
+    box-shadow: none;
+}
+
+/* Кнопки и результат */
+
+.kevin-search-game button:not(.kevin-hidden-item) {
+    padding: 12px 22px;
+    border: 2px solid #a8753e;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ffbd75, #e58a3c);
+    color: #392417;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.kevin-search-game button:not(.kevin-hidden-item):hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.kevin-search-game [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .kevin-search-room {
+        height: 240px;
+    }
+
+    .kevin-hidden-item {
+        font-size: 27px;
+    }
+}
+
+
+/* =====================================
+   DAY 15 — QUIZ
+===================================== */
+
+.kevin-quiz,
+.kevin-surprise {
+    max-width: 470px;
+    margin: 15px auto;
+    text-align: center;
+    color: #49382e;
+}
+
+.quiz-decoration,
+.surprise-decoration {
+    font-size: 25px;
+    margin: 12px;
+    color: #b77a3e;
+    letter-spacing: 5px;
+}
+
+.kevin-quiz h3,
+.kevin-surprise h3 {
+    color: #80512e;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.quiz-intro {
+    margin-bottom: 20px;
+}
+
+.quiz-question {
+    text-align: left;
+    background: linear-gradient(145deg, #fff4df, #ead7b9);
+    border: 2px solid #c49a65;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 13px 0;
+    box-shadow: 0 4px 10px #00000010;
+}
+
+.quiz-question p {
+    font-weight: 900;
+    margin-bottom: 12px;
+    color: #68452d;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 9px;
+    margin: 5px 0;
+    background: #ffffff80;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.quiz-question label:hover {
+    background: #f5d6a8;
+}
+
+.quiz-question input {
+    accent-color: #c77a38;
+    margin-right: 7px;
+}
+
+#kevin-quiz-submit,
+#kevin-surprise-button {
+    border: 2px solid #9b5c2e;
+    background: linear-gradient(145deg, #ffbd75, #e58a3c);
+    color: #392417;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    margin: 15px auto;
+    transition: 0.2s;
+}
+
+#kevin-quiz-submit:hover,
+#kevin-surprise-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+#kevin-quiz-submit:disabled,
+#kevin-surprise-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+}
+
+/* Результат викторины */
+
+.quiz-result-card,
+.surprise-result-card {
+    margin-top: 20px;
+    padding: 23px;
+    background: linear-gradient(145deg, #fff2d6, #ead2a8);
+    border: 3px double #b17a42;
+    border-radius: 14px;
+    color: #503721;
+    animation: certificateAppear 0.5s ease;
+}
+
+.quiz-result-icon,
+.surprise-result-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.quiz-result-card p,
+.surprise-result-card p {
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.quiz-result-card span,
+.surprise-result-card span {
+    display: block;
+    text-align: right;
+    color: #9b6738;
+    font-weight: 900;
+    margin-top: 15px;
+}
+
+/* =====================================
+   DAY 16 — SURPRISE
+===================================== */
+
+.surprise-present {
+    font-size: 85px;
+    margin: 20px;
+    animation: presentFloat 2s ease-in-out infinite;
+    filter: drop-shadow(0 7px 7px #00000025);
+}
+
+.kevin-surprise > p {
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.kevin-quiz [hidden],
+.kevin-surprise [hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   17 DECEMBER — CHALLENGE
+===================================== */
+
+.kevin-challenge {
+    text-align: center;
+    padding: 15px;
+}
+
+.challenge-decoration {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.kevin-challenge h3,
+.kevin-letter h3 {
+    color: var(--orange-light);
+    margin-bottom: 15px;
+}
+
+.kevin-challenge p,
+.kevin-letter p {
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.challenge-machine {
+    font-size: 75px;
+    margin: 20px 0;
+    animation: presentFloat 2s ease-in-out infinite;
+}
+
+.challenge-counter {
+    margin: 20px 0 10px;
+    color: var(--cream);
+}
+
+.challenge-counter strong {
+    color: var(--orange-light);
+    font-size: 22px;
+}
+
+.challenge-progress {
+    width: 100%;
+    max-width: 350px;
+    height: 13px;
+    margin: 0 auto 20px;
+    background: #392a23;
+    border: 1px solid #a36d43;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#challenge-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ed8731, #ffd18b);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.kevin-challenge button,
+.kevin-letter button {
+    padding: 13px 25px;
+    border: 1px solid var(--orange-light);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ed8731, #a95625);
+    color: white;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.kevin-challenge button:hover,
+.kevin-letter button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px #ed873155;
+}
+
+.kevin-challenge button:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+.challenge-result-card {
+    margin-top: 25px;
+    padding: 22px;
+    background: #34271f;
+    border: 1px solid #b77a43;
+    border-radius: 18px;
+    animation: certificateAppear 0.5s ease;
+}
+
+.challenge-result-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+
+/* =====================================
+   18 DECEMBER — PERSONAL LETTER
+===================================== */
+
+.kevin-letter {
+    text-align: center;
+    padding: 15px;
+}
+
+.letter-decoration {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.letter-envelope {
+    max-width: 300px;
+    margin: 25px auto;
+    padding: 30px 15px;
+    background: linear-gradient(145deg, #9b6039, #603b2c);
+    border: 2px solid #d99a5e;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #00000040;
+    animation: presentFloat 3s ease-in-out infinite;
+}
+
+.letter-envelope-icon {
+    font-size: 75px;
+    margin-bottom: 12px;
+}
+
+.letter-envelope span {
+    display: block;
+    color: #ffe0b9;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.letter-content {
+    margin-top: 25px;
+    animation: certificateAppear 0.6s ease;
+}
+
+.letter-paper {
+    padding: 25px;
+    background: #f4e8d8;
+    color: #493326;
+    border-radius: 5px;
+    text-align: left;
+    box-shadow: 0 8px 25px #00000040;
+    position: relative;
+}
+
+.letter-paper-icon {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.letter-paper h3 {
+    color: #a65d2d;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.letter-paper p {
+    color: #493326;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.letter-signature {
+    text-align: right;
+    font-weight: 800;
+    color: #9b6039 !important;
+    margin-top: 25px;
+}
+
+
+/* HIDDEN ELEMENTS */
+
+.kevin-challenge [hidden],
+.kevin-letter [hidden] {
+    display: none !important;
+}
+
+
+@media (max-width: 500px) {
+    .kevin-challenge,
+    .kevin-letter {
+        padding: 8px;
+    }
+
+    .letter-paper {
+        padding: 18px;
+    }
+
+    .letter-paper p {
+        font-size: 14px;
+    }
+}
+
+/* =====================================
+   17 DECEMBER — CHALLENGE
+===================================== */
+
+.kevin-challenge {
+    text-align: center;
+    padding: 15px;
+}
+
+.challenge-decoration {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.kevin-challenge h3,
+.kevin-letter h3 {
+    color: var(--orange-light);
+    margin-bottom: 15px;
+}
+
+.kevin-challenge p,
+.kevin-letter p {
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.challenge-machine {
+    font-size: 75px;
+    margin: 20px 0;
+    animation: presentFloat 2s ease-in-out infinite;
+}
+
+.challenge-counter {
+    margin: 20px 0 10px;
+    color: var(--cream);
+}
+
+.challenge-counter strong {
+    color: var(--orange-light);
+    font-size: 22px;
+}
+
+.challenge-progress {
+    width: 100%;
+    max-width: 350px;
+    height: 13px;
+    margin: 0 auto 20px;
+    background: #392a23;
+    border: 1px solid #a36d43;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#challenge-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ed8731, #ffd18b);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.kevin-challenge button,
+.kevin-letter button {
+    padding: 13px 25px;
+    border: 1px solid var(--orange-light);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ed8731, #a95625);
+    color: white;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.kevin-challenge button:hover,
+.kevin-letter button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px #ed873155;
+}
+
+.kevin-challenge button:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+.challenge-result-card {
+    margin-top: 25px;
+    padding: 22px;
+    background: #34271f;
+    border: 1px solid #b77a43;
+    border-radius: 18px;
+    animation: certificateAppear 0.5s ease;
+}
+
+.challenge-result-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+
+/* =====================================
+   18 DECEMBER — PERSONAL LETTER
+===================================== */
+
+.kevin-letter {
+    text-align: center;
+    padding: 15px;
+}
+
+.letter-decoration {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.letter-envelope {
+    max-width: 300px;
+    margin: 25px auto;
+    padding: 30px 15px;
+    background: linear-gradient(145deg, #9b6039, #603b2c);
+    border: 2px solid #d99a5e;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #00000040;
+    animation: presentFloat 3s ease-in-out infinite;
+}
+
+.letter-envelope-icon {
+    font-size: 75px;
+    margin-bottom: 12px;
+}
+
+.letter-envelope span {
+    display: block;
+    color: #ffe0b9;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.letter-content {
+    margin-top: 25px;
+    animation: certificateAppear 0.6s ease;
+}
+
+.letter-paper {
+    padding: 25px;
+    background: #f4e8d8;
+    color: #493326;
+    border-radius: 5px;
+    text-align: left;
+    box-shadow: 0 8px 25px #00000040;
+    position: relative;
+}
+
+.letter-paper-icon {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.letter-paper h3 {
+    color: #a65d2d;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.letter-paper p {
+    color: #493326;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.letter-signature {
+    text-align: right;
+    font-weight: 800;
+    color: #9b6039 !important;
+    margin-top: 25px;
+}
+
+
+/* HIDDEN ELEMENTS */
+
+.kevin-challenge [hidden],
+.kevin-letter [hidden] {
+    display: none !important;
+}
+
+
+@media (max-width: 500px) {
+    .kevin-challenge,
+    .kevin-letter {
+        padding: 8px;
+    }
+
+    .letter-paper {
+        padding: 18px;
+    }
+
+    .letter-paper p {
+        font-size: 14px;
+    }
+}
+
+
+
+/* 19 DECEMBER — KEVIN'S WORKSHOP */
+
+.kevin-workshop {
+    text-align: center;
+    padding: 12px;
+}
+
+.workshop-decoration {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.workshop-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    margin: 22px 0;
+}
+
+.workshop-controls label {
+    color: #ffb66d;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.workshop-controls select,
+.workshop-controls textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #a77955;
+    border-radius: 10px;
+    background: #30251f;
+    color: #f4e8d8;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.workshop-controls textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.workshop-preview {
+    margin: 25px 0;
+}
+
+.preview-label {
+    color: #ffb66d;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.christmas-card {
+    max-width: 340px;
+    min-height: 240px;
+    margin: 0 auto;
+    padding: 22px;
+    border: 3px double #f4e8d8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #fff4e5;
+    box-shadow: 0 8px 25px #0005;
+    transition: background 0.3s;
+}
+
+.theme-brown {
+    background: linear-gradient(145deg, #70523f, #38251e);
+}
+
+.theme-night {
+    background: linear-gradient(145deg, #243c58, #101b32);
+}
+
+.theme-red {
+    background: linear-gradient(145deg, #a83d35, #521e25);
+}
+
+.theme-green {
+    background: linear-gradient(145deg, #35634a, #183b2c);
+}
+
+.card-decoration {
+    font-size: 48px;
+}
+
+.christmas-card h3 {
+    color: #ffcf91;
+    font-size: 23px;
+    margin: 0;
+}
+
+.christmas-card p {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.card-bottom {
+    font-size: 10px;
+    opacity: 0.8;
+    margin-top: 12px;
+}
+
+.kevin-workshop button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ed8731, #ffb66d);
+    color: #211d1b;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.kevin-workshop button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.workshop-finish {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ed8731;
+    border-radius: 14px;
+    background: #392b25;
+    animation: giftAppear 0.5s ease;
+}
+
+.workshop-finish div {
+    font-size: 40px;
+}
+
+.workshop-finish h3 {
+    color: #ffb66d;
+}
+
+.workshop-finish p {
+    color: #f4e8d8;
+}
+
+
+
+/* 20 DECEMBER — KEVIN'S CLEANING */
+
+.kevin-cleaning {
+    text-align: center;
+    padding: 15px;
+}
+
+.cleaning-decoration {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cleaning-counter {
+    margin: 20px 0;
+    color: #ffb66d;
+    font-size: 17px;
+}
+
+.cleaning-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.cleaning-item {
+    min-height: 75px;
+    padding: 12px;
+    border: 1px solid #a8754f;
+    border-radius: 13px;
+    background: #392b25;
+    color: #f4e8d8;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.cleaning-item:not(:disabled):hover {
+    background: #59402f;
+    transform: translateY(-3px);
+}
+
+.cleaning-item:disabled {
+    cursor: default;
+}
+
+.cleaning-item.cleaning-done {
+    border-color: #8baf79;
+    background: #344432;
+    color: #e3f1d9;
+}
+
+.cleaning-item small {
+    display: block;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+.cleaning-result {
+    margin-top: 20px;
+    padding: 22px;
+    background: #392b25;
+    border: 1px solid #ed8731;
+    border-radius: 16px;
+    animation: giftAppear 0.5s ease;
+}
+
+.cleaning-result p {
+    margin-top: 12px;
+    color: #e8d2bd;
+}
+
+@media (max-width: 480px) {
+    .cleaning-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 21 DECEMBER — MEME MASTER */
+
+.kevin-meme-game {
+    text-align: center;
+    padding: 15px;
+}
+
+.meme-decoration {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.meme-progress {
+    color: #ffb66d;
+    margin: 22px 0;
+    font-size: 16px;
+}
+
+.meme-card {
+    background: linear-gradient(145deg, #493327, #30241f);
+    border: 1px solid #a8754f;
+    border-radius: 17px;
+    padding: 25px 18px;
+    margin: 15px 0;
+}
+
+.meme-face {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.meme-card p {
+    color: #f4e8d8;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.meme-options {
+    display: grid;
+    gap: 11px;
+    margin: 20px 0;
+}
+
+.meme-option,
+.meme-reaction button {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #a8754f;
+    border-radius: 12px;
+    background: #392b25;
+    color: #f4e8d8;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.meme-option:hover,
+.meme-reaction button:hover {
+    background: #70523f;
+    transform: translateY(-2px);
+}
+
+.meme-reaction {
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #ed8731;
+    border-radius: 15px;
+    background: #392b25;
+    animation: giftAppear 0.4s ease;
+}
+
+.meme-reaction strong {
+    color: #ffb66d;
+}
+
+.meme-reaction p {
+    color: #f4e8d8;
+    margin: 14px 0;
+    line-height: 1.5;
+}
+
+.meme-reaction button {
+    background: linear-gradient(135deg, #ed8731, #ffb66d);
+    color: #211d1b;
+    border: none;
+    margin-top: 8px;
+}
+
+.meme-finish {
+    padding: 25px 18px;
+    background: #392b25;
+    border: 1px solid #ed8731;
+    border-radius: 17px;
+    animation: giftAppear 0.5s ease;
+}
+
+.meme-trophy {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.meme-finish h3 {
+    color: #ffb66d;
+    margin-bottom: 15px;
+}
+
+.meme-finish p {
+    color: #f4e8d8;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+.meme-final-face {
+    font-size: 55px;
+    margin-top: 15px;
+}
+
+
+/* 22 DECEMBER — STRANGE STORY */
+
+.kevin-mystery {
+    text-align: center;
+    padding: 15px;
+}
+
+.mystery-decoration {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.mystery-intro {
+    color: #d7bda8;
+    line-height: 1.5;
+}
+
+.mystery-screen {
+    margin-top: 22px;
+    padding: 20px;
+    background: #171513;
+    border: 1px solid #70523f;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: inset 0 0 25px #000;
+}
+
+.mystery-chapter {
+    color: #ffb66d;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.mystery-text {
+    color: #e8d9ca;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.mystery-message {
+    background: #30241f;
+    border-left: 3px solid #ed8731;
+    padding: 13px;
+    margin: 15px 0;
+    color: #ffb66d;
+    font-family: monospace;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.mystery-choices {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.mystery-choice {
+    padding: 13px;
+    background: #493327;
+    border: 1px solid #a8754f;
+    border-radius: 10px;
+    color: #f4e8d8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mystery-choice:hover {
+    background: #70523f;
+    transform: translateY(-2px);
+}
+
+.mystery-choice:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+    .mystery-screen {
+        padding: 15px;
+    }
+}
+
+
+/* 23 DECEMBER — NIGHT ADVENTURE */
+
+.kevin-night-adventure {
+    text-align: center;
+    padding: 15px;
+}
+
+.night-decoration {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.night-subtitle {
+    color: #c4ad9a;
+}
+
+.night-screen {
+    margin-top: 22px;
+    padding: 20px;
+    background: linear-gradient(160deg, #211d25, #17151b);
+    border: 1px solid #70523f;
+    border-radius: 16px;
+    box-shadow: inset 0 0 30px #080709;
+    text-align: left;
+    min-height: 250px;
+}
+
+.night-location {
+    color: #ffb66d;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.night-description {
+    color: #e8d9ca;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.night-description p {
+    margin: 12px 0;
+}
+
+.night-illustration {
+    text-align: center;
+    font-size: 65px;
+    margin: 22px 0;
+    filter: drop-shadow(0 0 12px #ed873155);
+}
+
+.night-message {
+    background: #302832;
+    border-left: 3px solid #ed8731;
+    color: #ffcb91;
+    padding: 14px;
+    margin: 17px 0;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.night-hint {
+    color: #ffb66d;
+    font-weight: 800;
+}
+
+.night-actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.night-action {
+    padding: 13px;
+    border: 1px solid #805d47;
+    border-radius: 11px;
+    background: #392b32;
+    color: #f4e8d8;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.night-action:hover {
+    background: #594039;
+    border-color: #ed8731;
+    transform: translateY(-2px);
+}
+
+.night-action:active {
+    transform: scale(0.98);
+}
+
+.night-final-title {
+    color: #ffb66d;
+    text-align: center;
+    margin: 20px 0;
+    animation: giftAppear 0.5s ease;
+}
+
+@media (max-width: 480px) {
+    .night-screen {
+        padding: 15px;
+    }
+
+    .night-description {
+        font-size: 13px;
+    }
+}
+
+
+
+/* 24 DECEMBER — CHRISTMAS GIFT BOXES */
+
+.kevin-gift-boxes {
+    text-align: center;
+    padding: 15px;
+}
+
+.boxes-decoration {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.kevin-gift-boxes > p {
+    color: #d7bda8;
+    line-height: 1.6;
+}
+
+.boxes-counter {
+    color: #ffb66d;
+    margin: 22px 0;
+    font-size: 16px;
+}
+
+.gift-boxes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin: 20px 0;
+}
+
+.gift-box-button {
+    min-height: 115px;
+    padding: 15px 8px;
+    border: 1px solid #a8754f;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #493327, #30241f);
+    color: #f4e8d8;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.gift-box-button:hover:not(:disabled) {
+    transform: translateY(-5px) rotate(-2deg);
+    border-color: #ffb66d;
+    box-shadow: 0 5px 18px #ed873144;
+}
+
+.gift-box-emoji {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.gift-box-button:disabled {
+    cursor: default;
+}
+
+.gift-box-opened {
+    background: #344432;
+    border-color: #8baf79;
+    color: #e3f1d9;
+}
+
+.gift-box-reveal {
+    padding: 25px 18px;
+    margin-top: 20px;
+    border: 1px solid #ed8731;
+    border-radius: 17px;
+    background: linear-gradient(145deg, #493327, #30241f);
+    animation: giftAppear 0.5s ease;
+}
+
+.gift-reveal-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.gift-box-reveal h3 {
+    color: #ffb66d;
+    margin-bottom: 14px;
+}
+
+.gift-box-reveal p {
+    color: #f4e8d8;
+    line-height: 1.7;
+}
+
+.gift-box-reveal button {
+    margin-top: 20px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #ed8731, #ffb66d);
+    color: #211d1b;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.gift-boxes-finale {
+    padding: 25px 18px;
+    margin-top: 20px;
+    background: #392b25;
+    border: 1px solid #ed8731;
+    border-radius: 17px;
+    animation: giftAppear 0.6s ease;
+}
+
+.gift-finale-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.gift-boxes-finale h3 {
+    color: #ffb66d;
+    margin-bottom: 15px;
+}
+
+.gift-boxes-finale p {
+    color: #f4e8d8;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.gift-finale-stars {
+    font-size: 27px;
+    margin-top: 18px;
+}
+
+@media (max-width: 420px) {
+    .gift-boxes-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .gift-box-button {
+        min-height: 105px;
+        font-size: 13px;
+    }
+}
+
+
+
+/* 25 DECEMBER — MERRY CHRISTMAS */
+
+.kevin-christmas-day {
+    text-align: center;
+    padding: 15px;
+    background: radial-gradient(ellipse at top, #49332755, transparent 75%);
+    border-radius: 18px;
+}
+
+.christmas-snow {
+    color: #ffdbad;
+    font-size: 23px;
+    letter-spacing: 8px;
+    animation: christmasGlow 2s ease-in-out infinite alternate;
+}
+
+.christmas-window {
+    position: relative;
+    width: 180px;
+    height: 125px;
+    margin: 25px auto 10px;
+    border: 7px solid #8b6245;
+    border-radius: 9px;
+    background: linear-gradient(#1c2d43, #53677c);
+    overflow: hidden;
+    box-shadow: 0 0 20px #ffb66d33;
+}
+
+.christmas-window::before,
+.christmas-window::after {
+    content: "";
+    position: absolute;
+    background: #8b6245;
+    z-index: 2;
+}
+
+.christmas-window::before {
+    width: 5px;
+    height: 100%;
+    left: 50%;
+}
+
+.christmas-window::after {
+    height: 5px;
+    width: 100%;
+    top: 50%;
+}
+
+.christmas-moon {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 27px;
+}
+
+.christmas-snow-ground {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    font-size: 17px;
+}
+
+.christmas-tree {
+    font-size: 85px;
+    margin: 10px auto;
+    animation: christmasGlow 2s ease-in-out infinite alternate;
+}
+
+.christmas-main-title {
+    color: #ffb66d;
+    font-size: 25px;
+    margin: 18px 0;
+    text-shadow: 0 0 15px #ed873155;
+}
+
+.christmas-intro {
+    color: #e8d9ca;
+    line-height: 1.6;
+}
+
+.christmas-kevin {
+    font-size: 65px;
+    margin: 18px 0;
+}
+
+.christmas-gift {
+    margin-top: 15px;
+    padding: 22px;
+    background: #392b25;
+    border: 1px solid #a8754f;
+    border-radius: 16px;
+}
+
+.christmas-gift-icon {
+    font-size: 65px;
+    animation: presentFloat 2s ease-in-out infinite;
+}
+
+.christmas-gift p {
+    color: #ffb66d;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.christmas-gift button {
+    background: linear-gradient(135deg, #ed8731, #ffb66d);
+    color: #211d1b;
+    border: none;
+    border-radius: 11px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.christmas-letter {
+    margin-top: 20px;
+    padding: 25px 20px;
+    background: #f4e8d8;
+    color: #513a2b;
+    border-radius: 5px;
+    box-shadow: 0 8px 25px #0005;
+    animation: giftAppear 0.7s ease;
+}
+
+.christmas-letter-icon {
+    font-size: 38px;
+}
+
+.christmas-letter h3 {
+    color: #9a542b;
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.christmas-letter p {
+    color: #513a2b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.christmas-signature {
+    color: #81553c;
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.christmas-final-decoration {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+@keyframes christmasGlow {
+    from { opacity: 0.75; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 420px) {
+    .christmas-main-title {
+        font-size: 22px;
+    }
+
+    .christmas-window {
+        width: 155px;
+    }
+}
+
+/* FIX: CHRISTMAS DAY TEXT VISIBILITY */
+
+.kevin-christmas-day {
+    color: #493126 !important;
+}
+
+.kevin-christmas-day .christmas-main-title {
+    color: #c66b2d !important;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.kevin-christmas-day .christmas-intro {
+    color: #70523f !important;
+    opacity: 1 !important;
+}
+
+.kevin-christmas-day .christmas-gift p {
+    color: #ffbd7d !important;
+    opacity: 1 !important;
+}
+
+.kevin-christmas-day .christmas-letter {
+    color: #493126 !important;
+    background: #fff5e8;
+}
+
+.kevin-christmas-day .christmas-letter h3 {
+    color: #c66b2d !important;
+}
+
+.kevin-christmas-day .christmas-letter p {
+    color: #604535 !important;
+    opacity: 1 !important;
+}
+
+.kevin-christmas-day .christmas-signature {
+    color: #9b5b31 !important;
+}
+
+/* =====================================
+   DAY 26 — WHO ARE YOU?
+===================================== */
+
+.kevin-who-test {
+    color: var(--cream);
+    text-align: center;
+    padding: 10px 5px 20px;
+}
+
+.who-decoration {
+    color: var(--orange-light);
+    font-size: 22px;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+}
+
+.who-kevin {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.who-intro h2 {
+    color: var(--orange-light);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.who-intro p {
+    color: #e4c8ad;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 25px;
+}
+
+.who-start,
+.who-restart {
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #ed8731, #bd5d23);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.who-start:hover,
+.who-restart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #ed873155;
+}
+
+.who-progress {
+    margin: 15px 0 30px;
+    text-align: left;
+}
+
+.who-counter {
+    display: block;
+    color: var(--orange-light);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.who-progress-track {
+    width: 100%;
+    height: 9px;
+    background: #49362b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.who-progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #ed8731, #ffca80);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.who-question {
+    color: #fff0dc;
+    font-size: 21px;
+    line-height: 1.4;
+    margin-bottom: 22px;
+}
+
+.who-answers {
+    display: grid;
+    gap: 12px;
+}
+
+.who-answer {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #9b6948;
+    border-radius: 12px;
+    background: #38271f;
+    color: #f4e8d8;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.who-answer:hover {
+    background: #65432e;
+    border-color: var(--orange-light);
+    transform: translateX(4px);
+}
+
+.who-result {
+    padding: 20px 10px;
+    background: linear-gradient(145deg, #493126, #2a211d);
+    border: 1px solid #b77b4d;
+    border-radius: 18px;
+}
+
+.who-result-star {
+    font-size: 55px;
+    color: #ffbd65;
+    margin-bottom: 10px;
+}
+
+.who-result-label {
+    color: var(--orange-light);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.who-result h2 {
+    color: #ffd09b;
+    font-size: 28px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.who-result-description {
+    color: #f4e8d8;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.who-result-comment {
+    background: #211b18;
+    border-left: 4px solid var(--orange);
+    padding: 15px;
+    border-radius: 8px;
+    color: #e9c9aa;
+    text-align: left;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.who-result-comment strong {
+    color: var(--orange-light);
+}
+
+.who-result-small {
+    color: #bd9a7e;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.kevin-who-test [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .who-intro h2 {
+        font-size: 21px;
+    }
+
+    .who-question {
+        font-size: 18px;
+    }
+
+    .who-answer {
+        font-size: 14px;
+    }
+
+    .who-result h2 {
+        font-size: 23px;
+    }
+}
+
+
+/* =====================================
+   DAY 26 — TEXT COLOR FIX
+===================================== */
+
+.kevin-who-test {
+    color: #fff1df !important;
+}
+
+.kevin-who-test p {
+    color: #f0d8c1 !important;
+    opacity: 1 !important;
+}
+
+.kevin-who-test h2,
+.kevin-who-test h3 {
+    color: #ffd09b !important;
+}
+
+.kevin-who-test .who-intro h2 {
+    color: #ffb66d !important;
+}
+
+.kevin-who-test .who-intro p {
+    color: #f0d8c1 !important;
+}
+
+.kevin-who-test .who-counter {
+    color: #ffc17f !important;
+}
+
+.kevin-who-test .who-question {
+    color: #fff0dc !important;
+}
+
+.kevin-who-test .who-answer {
+    color: #fff1df !important;
+    background: #493126 !important;
+    border-color: #bd8054 !important;
+}
+
+.kevin-who-test .who-answer:hover {
+    color: #ffffff !important;
+    background: #70452d !important;
+    border-color: #ffbd7d !important;
+}
+
+.kevin-who-test .who-result-label {
+    color: #ffbd7d !important;
+}
+
+.kevin-who-test .who-result h2 {
+    color: #ffd09b !important;
+}
+
+.kevin-who-test .who-result-description {
+    color: #fff1df !important;
+}
+
+.kevin-who-test .who-result-comment {
+    color: #f4dfca !important;
+    background: #211b18 !important;
+}
+
+.kevin-who-test .who-result-comment strong {
+    color: #ffbd7d !important;
+}
+
+.kevin-who-test .who-result-small {
+    color: #d8b99e !important;
+}
+
+.kevin-who-test button {
+    opacity: 1 !important;
+}
+
+/* FIX QUESTION VISIBILITY — DAY 26 */
+
+.kevin-who-test .who-quiz {
+    display: block;
+    width: 100%;
+    color: #fff1df !important;
+}
+
+.kevin-who-test .who-quiz[hidden] {
+    display: none !important;
+}
+
+.kevin-who-test .who-question {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    line-height: 1.5 !important;
+    margin: 20px 0 25px !important;
+    text-align: center !important;
+}
+
+.kevin-who-test .who-counter {
+    display: block !important;
+    color: #ffbd7d !important;
+    font-size: 15px !important;
+    opacity: 1 !important;
+}
+
+.kevin-who-test .who-answers {
+    display: grid !important;
+    gap: 12px !important;
+}
+
+.kevin-who-test .who-answer {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    background: #493126 !important;
+    padding: 16px !important;
+}
+
+/* DAY 26 — FINAL TEXT VISIBILITY FIX */
+
+.kevin-who-test,
+.kevin-who-test * {
+    text-shadow: none !important;
+}
+
+.kevin-who-test .who-intro p {
+    color: #59402f !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
+
+.kevin-who-test .who-intro h2 {
+    color: #d87832 !important;
+}
+
+.kevin-who-test .who-question {
+    color: #493126 !important;
+    opacity: 1 !important;
+    font-weight: 900 !important;
+}
+
+.kevin-who-test .who-counter {
+    color: #a85c2c !important;
+}
+
+.kevin-who-test .who-answer {
+    background: #493126 !important;
+    color: #fff1df !important;
+    border: 2px solid #bd8054 !important;
+    opacity: 1 !important;
+}
+
+.kevin-who-test .who-answer:hover {
+    background: #70452d !important;
+    color: #ffffff !important;
+}
+
+.kevin-who-test .who-result-description {
+    color: #fff1df !important;
+}
+
+.kevin-who-test .who-result-comment {
+    color: #fff1df !important;
+}
+
+.kevin-who-test .who-result-small {
+    color: #e4c3a5 !important;
+}
+
+.kevin-who-test button {
+    opacity: 1 !important;
+}
+
+/* =====================================
+   DAY 27 — MAKE A WISH
+===================================== */
+
+.kevin-wish-day {
+    text-align: center;
+    padding: 12px 8px 24px;
+    color: #493126;
+}
+
+.kevin-wish-day [hidden] {
+    display: none !important;
+}
+
+.wish-decoration {
+    color: #c77a39;
+    font-size: 23px;
+    letter-spacing: 9px;
+    margin-bottom: 12px;
+}
+
+.wish-star {
+    font-size: 76px;
+    margin: 12px auto;
+    filter: drop-shadow(0 0 14px #e9a83f);
+    animation: wishFloat 2.5s ease-in-out infinite;
+}
+
+.kevin-wish-day h2 {
+    color: #a95527;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.wish-intro {
+    max-width: 500px;
+    margin: 0 auto 22px;
+    color: #604535;
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 700;
+}
+
+.wish-instruction {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    background: #f0d9bd;
+    border: 1px solid #d6a477;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.wish-instruction span {
+    font-size: 32px;
+}
+
+.wish-instruction p {
+    color: #51392b;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 700;
+    margin: 0;
+}
+
+.wish-form {
+    background: #493126;
+    border: 2px solid #a66a43;
+    border-radius: 17px;
+    padding: 20px;
+    text-align: left;
+}
+
+.wish-form label {
+    display: block;
+    color: #ffcb91;
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.wish-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    padding: 14px;
+    border: 2px solid #c18b62;
+    border-radius: 10px;
+    background: #fff4e6;
+    color: #38251b;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    outline: none;
+}
+
+.wish-form textarea::placeholder {
+    color: #856d5c;
+    opacity: 1;
+}
+
+.wish-form textarea:focus {
+    border-color: #ffb66d;
+    box-shadow: 0 0 0 3px #ffb66d44;
+}
+
+.wish-counter {
+    color: #f2c69e;
+    text-align: right;
+    font-size: 12px;
+    margin: 7px 0 14px;
+}
+
+.wish-form button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #ed8731, #bd5d23);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.wish-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px #ed873155;
+}
+
+.wish-success {
+    padding: 24px 18px;
+    background: #493126;
+    border: 2px solid #d49a58;
+    border-radius: 18px;
+    animation: wishAppear 0.6s ease;
+}
+
+.wish-success-star {
+    font-size: 68px;
+    filter: drop-shadow(0 0 12px #ffc45b);
+}
+
+.wish-success h3 {
+    color: #ffca91;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.wish-success > p {
+    color: #fff0dc;
+    line-height: 1.7;
+    font-weight: 700;
+}
+
+.wish-kevin {
+    font-size: 55px;
+    margin: 20px 0 10px;
+}
+
+.wish-kevin-message {
+    background: #2b201b;
+    border-left: 4px solid #ed8731;
+    padding: 15px;
+    border-radius: 9px;
+    color: #f4dfca;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.wish-kevin-message strong {
+    color: #ffbd7d;
+}
+
+.wish-final-stars {
+    color: #ffc56e;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin-top: 20px;
+}
+
+.wish-completed .wish-star {
+    animation: wishFloat 1.2s ease-in-out infinite;
+}
+
+@keyframes wishFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+@keyframes wishAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .kevin-wish-day h2 {
+        font-size: 24px;
+    }
+
+    .wish-intro {
+        font-size: 14px;
+    }
+
+    .wish-instruction {
+        padding: 12px;
+    }
+
+    .wish-form {
+        padding: 14px;
+    }
+}
+
+/* =====================================
+   DAY 28 — SECRET LETTER
+===================================== */
+
+.kevin-secret-letter {
+    padding: 12px 8px 24px;
+    text-align: center;
+    color: #493126;
+}
+
+.kevin-secret-letter [hidden] {
+    display: none !important;
+}
+
+.secret-decoration {
+    color: #b66b36;
+    font-size: 23px;
+    letter-spacing: 7px;
+    margin-bottom: 15px;
+}
+
+.secret-envelope {
+    font-size: 70px;
+    margin: 10px 0;
+    filter: drop-shadow(0 5px 5px #6b402b33);
+}
+
+.kevin-secret-letter h2 {
+    color: #a65329;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.secret-intro {
+    max-width: 500px;
+    margin: 0 auto 22px;
+    color: #604535;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.secret-letter-paper {
+    position: relative;
+    padding: 25px 18px;
+    margin: 20px 0;
+    background: #fff2df;
+    border: 2px solid #bd936e;
+    border-radius: 5px;
+    box-shadow: 0 6px 18px #49312622;
+    text-align: left;
+}
+
+.secret-stamp {
+    display: table;
+    margin-left: auto;
+    padding: 5px 9px;
+    border: 2px solid #a94c36;
+    color: #a94c36;
+    font-size: 11px;
+    font-weight: 1000;
+    letter-spacing: 2px;
+    transform: rotate(5deg);
+}
+
+.secret-letter-paper h3 {
+    color: #80442c;
+    text-align: center;
+    font-size: 17px;
+    margin: 18px 0;
+}
+
+.secret-code-label {
+    color: #604535;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.secret-code {
+    padding: 16px;
+    margin: 12px 0;
+    background: #493126;
+    border: 1px dashed #e7ad71;
+    border-radius: 10px;
+    color: #ffcd91;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.secret-signature {
+    color: #79563e;
+    font-style: italic;
+    font-size: 13px;
+    text-align: right;
+}
+
+.secret-hint-box {
+    margin: 18px 0;
+}
+
+.secret-hint-box button,
+.secret-answer-box button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #ed8731, #bd5d23);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.secret-hint-box button:disabled,
+.secret-answer-box button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.secret-hint-box p {
+    padding: 15px;
+    margin-top: 12px;
+    background: #f0d9bd;
+    border: 1px solid #c18b62;
+    border-radius: 10px;
+    color: #493126;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.secret-answer-box {
+    padding: 20px;
+    background: #493126;
+    border: 2px solid #a66a43;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.secret-answer-box label {
+    display: block;
+    color: #ffcd91;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.secret-answer-box input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 13px;
+    background: #fff4e6;
+    border: 2px solid #c18b62;
+    border-radius: 9px;
+    color: #38251b;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.secret-answer-box input::placeholder {
+    color: #856d5c;
+    opacity: 1;
+}
+
+.secret-answer-box input:focus {
+    border-color: #ffbd7d;
+    box-shadow: 0 0 0 3px #ffbd7d44;
+}
+
+.secret-answer-box button {
+    width: 100%;
+}
+
+.secret-feedback {
+    min-height: 24px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+.secret-feedback.error {
+    color: #ffb3a6;
+}
+
+.secret-feedback.success {
+    color: #a9e8a9;
+}
+
+.secret-revealed {
+    padding: 22px 16px;
+    margin-top: 22px;
+    background: #493126;
+    border: 2px solid #d49a58;
+    border-radius: 16px;
+    animation: secretAppear 0.5s ease;
+}
+
+.secret-unlocked {
+    font-size: 55px;
+}
+
+.secret-revealed h3 {
+    color: #ffcd91;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.secret-original-letter {
+    padding: 18px;
+    margin: 18px 0;
+    background: #fff2df;
+    border-radius: 10px;
+}
+
+.secret-original-letter p {
+    color: #493126;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.secret-kevin-message {
+    padding: 15px;
+    background: #2b201b;
+    border-left: 4px solid #ed8731;
+    border-radius: 8px;
+    color: #f4dfca;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.secret-kevin-message strong {
+    color: #ffbd7d;
+}
+
+.secret-final {
+    color: #ffcd91;
+    font-size: 16px;
+    font-weight: 900;
+    margin-top: 20px;
+}
+
+@keyframes secretAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .kevin-secret-letter h2 {
+        font-size: 23px;
+    }
+
+    .secret-code {
+        font-size: 14px;
+    }
+
+    .secret-letter-paper {
+        padding: 18px 13px;
+    }
+
+    .secret-answer-box {
+        padding: 14px;
+    }
+}
+
+/* =====================================
+   DAY 29 — MEMORIES
+===================================== */
+
+.kevin-memories {
+    padding: 12px 8px 24px;
+    color: #493126;
+    text-align: center;
+}
+
+.kevin-memories [hidden] {
+    display: none !important;
+}
+
+.memory-decoration {
+    color: #b96e39;
+    font-size: 23px;
+    letter-spacing: 7px;
+    margin-bottom: 12px;
+}
+
+.memory-main-icon {
+    font-size: 70px;
+    margin: 10px 0;
+    filter: drop-shadow(0 5px 7px #49312633);
+}
+
+.kevin-memories h2 {
+    color: #a65329;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.memory-intro {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    color: #604535;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.memory-kevin {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px;
+    margin: 20px 0;
+    background: #f0d9bd;
+    border: 1px solid #c18b62;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.memory-kevin > span {
+    font-size: 38px;
+}
+
+.memory-kevin p {
+    color: #493126;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.memory-kevin strong {
+    color: #a65329;
+}
+
+.memory-counter {
+    color: #794a2f;
+    font-size: 14px;
+    font-weight: 900;
+    margin: 22px 0 13px;
+}
+
+.memory-counter span {
+    color: #c16b30;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.memory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 145px;
+    padding: 15px 10px;
+    border: 2px solid #bd936e;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff2df, #f0d8bd);
+    color: #493126;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.memory-card:hover {
+    transform: translateY(-4px);
+    border-color: #c8793d;
+    box-shadow: 0 6px 15px #49312622;
+}
+
+.memory-card-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.memory-card strong {
+    color: #75452d;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.memory-card-status {
+    color: #98613d;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.memory-card-done {
+    background: #e2ebd9;
+    border-color: #789568;
+}
+
+.memory-card-done strong {
+    color: #365b37;
+}
+
+.memory-card-done .memory-card-status {
+    color: #365b37;
+}
+
+.memory-editor {
+    margin-top: 22px;
+    padding: 20px;
+    background: #493126;
+    border: 2px solid #b77b4d;
+    border-radius: 16px;
+    text-align: left;
+    animation: memoryAppear 0.35s ease;
+}
+
+.memory-editor-icon {
+    font-size: 42px;
+    text-align: center;
+}
+
+.memory-editor h3 {
+    color: #ffca91;
+    text-align: center;
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.memory-editor > p {
+    color: #f4dfca;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.memory-editor textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 13px;
+    resize: vertical;
+    background: #fff4e6;
+    border: 2px solid #c18b62;
+    border-radius: 10px;
+    color: #38251b;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+}
+
+.memory-editor textarea::placeholder {
+    color: #856d5c;
+    opacity: 1;
+}
+
+.memory-editor textarea:focus {
+    border-color: #ffbd7d;
+    box-shadow: 0 0 0 3px #ffbd7d44;
+}
+
+.memory-editor-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.memory-editor-bottom > span {
+    color: #f0c8a2;
+    font-size: 12px;
+}
+
+.memory-editor-bottom button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ed8731, #bd5d23);
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.memory-finale {
+    margin-top: 22px;
+    padding: 22px 17px;
+    background: #493126;
+    border: 2px solid #d49a58;
+    border-radius: 16px;
+    animation: memoryAppear 0.5s ease;
+}
+
+.memory-finale-icon {
+    font-size: 58px;
+}
+
+.memory-finale h3 {
+    color: #ffca91;
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.memory-finale > p {
+    color: #fff0dc;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.memory-final-message {
+    margin-top: 18px;
+    padding: 15px;
+    background: #2b201b;
+    border-left: 4px solid #ed8731;
+    border-radius: 9px;
+    color: #f4dfca;
+    text-align: left;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.memory-final-message strong {
+    color: #ffbd7d;
+}
+
+.memory-final-stars {
+    color: #ffc56e;
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin-top: 20px;
+}
+
+@keyframes memoryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .kevin-memories h2 {
+        font-size: 23px;
+    }
+
+    .memory-grid {
+        gap: 9px;
+    }
+
+    .memory-card {
+        min-height: 135px;
+        padding: 12px 7px;
+    }
+
+    .memory-card strong {
+        font-size: 12px;
+    }
+
+    .memory-editor {
+        padding: 14px;
+    }
+}
+
+.kevin-who-test .who-quiz * {
+    text-shadow: none;
+}
+
+/* =====================================
+   DAY 30 — KEVIN SPENCER FINALE
+===================================== */
+
+.kevin-finale {
+    position: relative;
+    overflow: hidden;
+    padding: 25px 20px;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at top, #604331 0%, #30221d 65%, #211916 100%);
+    color: #fff1df;
+    text-align: center;
+}
+
+.kevin-finale [hidden] {
+    display: none !important;
+}
+
+.finale-snow {
+    color: #ffd49e;
+    font-size: 22px;
+    letter-spacing: 12px;
+    margin-bottom: 20px;
+    animation: finaleSnowGlow 3s ease-in-out infinite alternate;
+}
+
+.finale-kevin {
+    font-size: 76px;
+    margin: 10px 0 20px;
+    animation: finaleFloat 3s ease-in-out infinite;
+}
+
+.finale-title {
+    color: #ffbd7d;
+    font-size: clamp(24px, 5vw, 34px);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.finale-intro {
+    max-width: 650px;
+    margin: 12px auto;
+    color: #fff0df;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.finale-memories {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 22px;
+    border: 1px solid #a8754e;
+    border-radius: 18px;
+    background: #f5e4d0;
+    color: #493126;
+    text-align: left;
+}
+
+.finale-memories h3 {
+    color: #a95727;
+    font-size: 21px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.finale-memory-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.finale-memory {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px;
+    border-radius: 10px;
+    background: #fff7ed;
+    border: 1px solid #e3c6a8;
+}
+
+.finale-memory-date {
+    color: #a45a30;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.finale-memory-title {
+    color: #493126;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.finale-gift {
+    max-width: 460px;
+    margin: 30px auto;
+    padding: 25px 20px;
+    border: 1px solid #bd8657;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #795039, #422d24);
+    box-shadow: 0 12px 35px #0005;
+}
+
+.finale-gift-icon {
+    font-size: 65px;
+    margin-bottom: 12px;
+    animation: finaleFloat 2.5s ease-in-out infinite;
+}
+
+.finale-gift h3 {
+    color: #ffd09c;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.finale-gift p {
+    color: #fff0df;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.finale-gift button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ffb66d, #e47c36);
+    color: #382219;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.finale-gift button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #0005;
+}
+
+.finale-letter {
+    max-width: 650px;
+    margin: 30px auto 10px;
+    padding: 25px;
+    border-radius: 18px;
+    background: #fff2df;
+    color: #493126;
+    box-shadow: 0 12px 35px #0005;
+    animation: finaleAppear 0.8s ease;
+}
+
+.finale-letter-decoration {
+    color: #c4773e;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.finale-letter h3 {
+    color: #a95727;
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.finale-letter-text {
+    text-align: left;
+    color: #493126;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.finale-letter-text p {
+    color: #493126;
+    margin-bottom: 16px;
+}
+
+.finale-signature {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #d8b99a;
+    color: #a45a30;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.8;
+    text-align: right;
+}
+
+.finale-last-scene {
+    margin-top: 30px;
+    padding: 25px 15px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #70462f, #38271f);
+    color: #fff0df;
+}
+
+.finale-last-kevin {
+    font-size: 65px;
+    margin-bottom: 12px;
+}
+
+.finale-last-scene h3 {
+    color: #ffd09c;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.finale-last-scene p {
+    color: #fff0df;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.finale-stars {
+    margin-top: 18px;
+    color: #ffd09c;
+    font-size: 24px;
+    letter-spacing: 8px;
+}
+
+@keyframes finaleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes finaleSnowGlow {
+    from {
+        opacity: 0.65;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes finaleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .kevin-finale {
+        padding: 20px 12px;
+    }
+
+    .finale-memory-list {
+        grid-template-columns: 1fr;
+    }
+
+    .finale-memories,
+    .finale-letter {
+        padding: 17px;
+    }
+
+    .finale-letter-text {
+        font-size: 15px;
+    }
+
+    .finale-gift button {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   ОБЩЕЕ НОВОГОДНЕЕ ОФОРМЛЕНИЕ СТРАНИЦЫ
+===================================== */
+
+/* Снежинки на всём фоне */
+
+body::before {
+    content: "❄  ✦   ❄     ✧    ❄   ✦     ❄";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    z-index: 50;
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 19px;
+    line-height: 100px;
+    letter-spacing: 35px;
+    word-spacing: 30px;
+    overflow: hidden;
+    animation: pageSnow 18s linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes pageSnow {
+    from {
+        transform: translateY(-20%);
+    }
+    to {
+        transform: translateY(50%);
+    }
+}
+
+/* МИШУРА СВЕРХУ */
+
+body::after {
+    content: "✦ 🎄 ✨ 🎀 ✨ 🎄 ✦ 🎀 ✨ 🎄 ✦";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    z-index: 100;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    letter-spacing: 8px;
+    color: #ffd17d;
+    background: linear-gradient(
+        180deg,
+        rgba(80, 43, 27, 0.95),
+        rgba(80, 43, 27, 0.15)
+    );
+    border-bottom: 2px solid rgba(255, 190, 100, 0.6);
+    text-shadow: 0 0 10px #ffb347;
+}
+
+/* БОКОВЫЕ ГИРЛЯНДЫ */
+
+body {
+    position: relative;
+}
+
+body .page-garland {
+    position: fixed;
+    top: 42px;
+    bottom: 0;
+    width: 32px;
+    z-index: 99;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 20px;
+    color: #ffd17d;
+    text-shadow: 0 0 10px #ffae42;
+    background: repeating-linear-gradient(
+        180deg,
+        transparent 0 20px,
+        rgba(255, 190, 100, 0.25) 21px 24px,
+        transparent 25px 42px
+    );
+}
+
+body .page-garland.left {
+    left: 0;
+    border-right: 2px solid rgba(255, 190, 100, 0.5);
+}
+
+body .page-garland.right {
+    right: 0;
+    border-left: 2px solid rgba(255, 190, 100, 0.5);
+}
+
+/* Отступ для календаря на мобильных */
+
+@media (max-width: 600px) {
+    body::after {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    body .page-garland {
+        width: 17px;
+        font-size: 13px;
+    }
+}
